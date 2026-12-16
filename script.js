@@ -122,10 +122,9 @@ window.addEventListener("popstate", () => {
 });
 if (location.hash === "#application") openDialog("", false);
 
-// Empty by default: a self-contained offline demonstration. For a real endpoint,
-// supply the URL of a form service you own and change the consent wording.
+// Один адрес Formcarry для основной формы и окна записи.
 const FORM_ENDPOINT = "https://formcarry.com/s/EAIyrmhZri2";
-const STORAGE_KEY = "opel-garage-demo-applications";
+
 // Inline validation: every required field is checked, including the model.
 function getFieldError(field) {
   const value = field.value.trim();
@@ -148,7 +147,7 @@ function getFieldError(field) {
       if (!value) return "Выберите модель автомобиля.";
       break;
     case "consent":
-      if (!field.checked) return "Подтвердите согласие на сохранение заявки.";
+      if (!field.checked) return "Подтвердите согласие на отправку заявки через Formcarry.";
       break;
     default:
       break;
@@ -169,6 +168,14 @@ forms.forEach((form) => {
   form.noValidate = true;
   const requiredFields = [...form.querySelectorAll("[required]")];
   const status = form.querySelector(".form-status");
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = false;
+  form.addEventListener("input", () => {
+    if (!submit.disabled) {
+      status.textContent = "";
+      status.classList.remove("error");
+    }
+  });
   requiredFields.forEach((field) => {
     field.addEventListener("blur", () => validateField(field));
     field.addEventListener("input", () => {
@@ -178,6 +185,7 @@ forms.forEach((form) => {
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submit.disabled) return;
     let firstInvalid = null;
     requiredFields.forEach((field) => {
       if (!validateField(field) && !firstInvalid) firstInvalid = field;
@@ -188,29 +196,31 @@ forms.forEach((form) => {
       firstInvalid.focus();
       return;
     }
-    const submit = form.querySelector('button[type="submit"]');
-    const oldText = submit.textContent;
-    const data = Object.fromEntries(new FormData(form));
+    const data = new FormData(form);
+    const buttonLabel = submit.innerHTML;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     submit.disabled = true;
-    submit.textContent = "Сохранение…";
+    form.setAttribute("aria-busy", "true");
+    submit.textContent = "Отправляем…";
     status.classList.remove("error");
     status.textContent = "";
     try {
-      if (FORM_ENDPOINT) {
-        const response = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify(data)
-        });
-        if (!response.ok) throw new Error("Ошибка сервера");
-        status.textContent = "Заявка отправлена!";
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 450));
-        const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        stored.push({...data, savedAt: new Date().toISOString()});
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stored.slice(-10)));
-        status.textContent = "Демо-заявка сохранена в браузере. На сервер данные не отправлены.";
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: data,
+        signal: controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || Number(result.code) !== 200) {
+        status.classList.add("error");
+        status.textContent = response.status === 429 || Number(result.code) === 429
+          ? "Слишком много попыток. Попробуйте позже."
+          : "Formcarry не принял заявку. Проверьте поля и попробуйте ещё раз.";
+        return;
       }
+      status.textContent = "Заявка отправлена!";
       form.reset();
       requiredFields.forEach((field) => {
         field.removeAttribute("aria-invalid");
@@ -219,10 +229,14 @@ forms.forEach((form) => {
       });
     } catch (error) {
       status.classList.add("error");
-      status.textContent = "Не удалось сохранить заявку. Попробуйте ещё раз.";
+      status.textContent = error.name === "AbortError"
+        ? "Время ожидания истекло. Подтверждение отправки не получено."
+        : "Нет подтверждения отправки. Проверьте интернет и попробуйте ещё раз.";
     } finally {
+      clearTimeout(timeout);
+      form.removeAttribute("aria-busy");
       submit.disabled = false;
-      submit.textContent = oldText;
+      submit.innerHTML = buttonLabel;
     }
   });
 });

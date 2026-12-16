@@ -105,34 +105,34 @@
   <details open><summary>Как записаться на осмотр автомобиля?</summary><p>Выберите нужную модель в каталоге и нажмите «Осмотреть» или воспользуйтесь формой ниже.</p></details>
   <details><summary>Можно ли выбрать Astra J 1.4 Turbo?</summary><p>Да, пятидверный хэтчбек Astra J 1.4 Turbo — главная модель демонстрационного каталога.</p></details>
   <details><summary>Можно ли сравнить разные типы кузова?</summary><p>Используйте фильтры каталога: хэтчбеки, седаны и кроссоверы.</p></details>
-  <details><summary>Можно ли приехать на тест-драйв?</summary><p>Оставьте запрос через форму. В учебной версии он сохраняется только на вашем устройстве.</p></details>
+  <details><summary>Можно ли приехать на тест-драйв?</summary><p>Это учебный проект. Заявки поступают автору проекта через Formcarry. Реальная запись на тест-драйв не предусмотрена.</p></details>
   <details><summary>Это реальный автосалон?</summary><p>Нет, Opel Garage — самостоятельный учебный проект. Изображения и каталог предназначены для демонстрации интерфейса.</p></details>
 </div></div></section>
 <section class="section contact" id="contacts">
-  <div class="container contact-grid"><div><div class="eyebrow"><span class="yellow-line"></span> Обратная связь</div><h2>Ваш Opel<br>ждёт вас.</h2><p>Оставьте заявку на осмотр или задайте вопрос о нужной модели.</p><div class="contact-label"><strong>OPEL GARAGE</strong><span>Учебный автосалон · демонстрационный режим</span></div></div>
-    <form class="contact-form" id="contact-form">
+  <div class="container contact-grid"><div><div class="eyebrow"><span class="yellow-line"></span> Обратная связь</div><h2>Ваш Opel<br>ждёт вас.</h2><p>Оставьте заявку на осмотр или задайте вопрос о нужной модели.</p><div class="contact-label"><strong>OPEL GARAGE</strong><span>Учебный автосалон · Заявки через Formcarry</span></div></div>
+    <form method="post" class="contact-form" id="contact-form">
       <label>Имя<input name="name" autocomplete="given-name" placeholder="Например, Алексей" required maxlength="80" aria-describedby="main-name-error"><span class="field-error" id="main-name-error" aria-live="polite"></span></label>
       <label>Номер телефона<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" placeholder="Например, 79991234567" required maxlength="20" aria-describedby="main-phone-error"><span class="field-error" id="main-phone-error" aria-live="polite"></span></label>
       <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="example@mail.com" required aria-describedby="main-email-error"><span class="field-error" id="main-email-error" aria-live="polite"></span></label>
       <label>Автомобиль<select name="model" required aria-describedby="main-model-error"><option value="">Выберите модель</option><option>Opel Astra J 1.4 Turbo</option><option>Opel Insignia A</option><option>Opel Mokka A</option><option>Opel Corsa D</option><option>Другая модель Opel</option></select><span class="field-error" id="main-model-error" aria-live="polite"></span></label>
       <label>Сообщение<textarea name="message" rows="3" placeholder="Ваш вопрос" maxlength="500"></textarea></label>
-      <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="main-consent-error"><span>Согласен на сохранение демонстрационной заявки в этом браузере.</span></label><span class="field-error" id="main-consent-error" aria-live="polite"></span></div>
-      <button class="button" type="submit">Отправить заявку <span>↗</span></button><div class="form-status" role="status" aria-live="polite"></div>
+      <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="main-consent-error"><span>Согласен на передачу данных из этой формы автору проекта через сервис Formcarry.</span></label><span class="field-error" id="main-consent-error" aria-live="polite"></span></div>
+      <button class="button" type="submit" disabled>Отправить заявку <span>↗</span></button><div class="form-status" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
 </main>
 <footer><div class="container footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↯</span><span>OPEL<span class="brand-accent">GARAGE</span></span></a><span>Учебный проект. Не официальный сайт Opel.</span><a href="#top">Наверх ↑</a></div></footer>
 <dialog id="contact-dialog" aria-labelledby="dialog-title">
-  <div class="dialog-body"><button class="close-dialog" aria-label="Закрыть окно">×</button><div class="eyebrow dark"><span class="yellow-line"></span> Обратная связь</div><h2 id="dialog-title">Запись на осмотр</h2><p>Заполните демонстрационную заявку.</p>
-  <form class="contact-form modal-form">
+  <div class="dialog-body"><button class="close-dialog" aria-label="Закрыть окно">×</button><div class="eyebrow dark"><span class="yellow-line"></span> Обратная связь</div><h2 id="dialog-title">Запись на осмотр</h2><p>Заявка будет отправлена автору учебного проекта через Formcarry.</p>
+  <form method="post" class="contact-form modal-form">
     <label>Имя<input name="name" autocomplete="given-name" placeholder="Ваше имя" required maxlength="80" aria-describedby="modal-name-error"><span class="field-error" id="modal-name-error" aria-live="polite"></span></label>
     <label>Номер телефона<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" placeholder="Например, 79991234567" required maxlength="20" aria-describedby="modal-phone-error"><span class="field-error" id="modal-phone-error" aria-live="polite"></span></label>
       <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="example@mail.com" required aria-describedby="modal-email-error"><span class="field-error" id="modal-email-error" aria-live="polite"></span></label>
     <label>Автомобиль<select name="model" required aria-describedby="modal-model-error"><option value="">Выберите модель</option><option>Opel Astra J 1.4 Turbo</option><option>Opel Insignia A</option><option>Opel Mokka A</option><option>Opel Corsa D</option><option>Другая модель Opel</option></select><span class="field-error" id="modal-model-error" aria-live="polite"></span></label>
     <label>Сообщение<textarea name="message" rows="3" placeholder="Ваш вопрос" maxlength="500"></textarea></label>
-    <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="modal-consent-error"><span>Согласен на сохранение демонстрационной заявки в этом браузере.</span></label><span class="field-error" id="modal-consent-error" aria-live="polite"></span></div>
-    <button class="button" type="submit">Отправить заявку ↗</button><div class="form-status" role="status" aria-live="polite"></div>
+    <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="modal-consent-error"><span>Согласен на передачу данных из этой формы автору проекта через сервис Formcarry.</span></label><span class="field-error" id="modal-consent-error" aria-live="polite"></span></div>
+    <button class="button" type="submit" disabled>Отправить заявку ↗</button><div class="form-status" role="status" aria-live="polite"></div>
   </form></div>
 </dialog>
 </body>
