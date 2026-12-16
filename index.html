@@ -1,2 +1,139 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#111827"/><meta name="description" content="Opel Автоцентр — официальный дилер Opel. Подбор автомобилей, тест-драйв и сервис."/><title>Opel Автоцентр — автомобили, которым доверяют</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161719">
+  <meta name="description" content="Opel Garage — учебный проект автосалона автомобилей Opel 2010-х годов.">
+  <title>OPEL GARAGE — автомобили с характером</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header" id="top">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="Opel Garage — главная"><span class="brand-mark" aria-hidden="true">↯</span><span>OPEL<span class="brand-accent">GARAGE</span><small>АВТОМОБИЛИ 2010–2019</small></span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="navigation"><span></span><span></span><span></span></button>
+    <nav id="navigation" class="navigation" aria-label="Главное меню">
+      <div class="dropdown">
+        <button class="nav-link" aria-expanded="false" aria-controls="models-menu">Автомобили <span class="chevron">⌄</span></button>
+        <div class="submenu" id="models-menu">
+          <a href="#catalog" data-nav-filter="all">Весь каталог</a><a href="#catalog" data-nav-filter="hatch">Хэтчбеки</a><a href="#catalog" data-nav-filter="sedan">Седаны</a><a href="#catalog" data-nav-filter="suv">Кроссоверы</a>
+        </div>
+      </div>
+      <a href="#advantages">Преимущества</a><a href="#service">Сервис</a><a href="#about">О салоне</a><a href="#contacts">Контакты</a>
+    </nav>
+    <button class="button button-small header-cta" data-contact>Связаться <span>↗</span></button>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero.jpg" aria-hidden="true"><source src="assets/images/hero.mp4" type="video/mp4"></video>
+  </div>
+  <div class="hero-mask"></div>
+  <div class="container hero-content">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="yellow-line"></span> Автомобили с характером</div>
+      <h1 id="hero-title">НЕМЕЦКИЙ<br>ХАРАКТЕР.<br><em>OPEL ASTRA J.</em></h1>
+      <p>Проверенные автомобили Opel 2010-х годов. Купите машину, которая подходит именно вам.</p>
+      <div class="hero-actions"><a class="button" href="#catalog">Смотреть каталог <span>↗</span></a><button class="button button-outline" data-contact data-model="Opel Astra J 1.4 Turbo">Записаться на осмотр</button></div>
+    </div>
+    <div class="hero-spec"><span>В центре внимания</span><strong>ASTRA J</strong><p>1.4 Turbo • 5 дверей • Хэтчбек</p><a href="#astra">Подробнее об автомобиле →</a></div>
+  </div>
+  <div class="container hero-bottom"><div><strong>5</strong><span>дверей<br>для всей семьи</span></div><div><strong>1.4T</strong><span>турбированный<br>двигатель</span></div><div><strong>2010-е</strong><span>легендарное<br>поколение Opel</span></div><a href="#advantages" class="scroll-link">Листайте ниже <span>↓</span></a></div>
+</section>
+<section class="section" id="advantages">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow dark"><span class="yellow-line"></span> Почему Opel Garage</div><h2>Больше, чем<br>просто автосалон.</h2></div><p>Помогаем выбрать автомобиль с пробегом без лишней суеты и неприятных сюрпризов.</p></div>
+    <div class="features">
+      <article><span class="feature-icon">✓</span><h3>Диагностика</h3><p>Проверка двигателя, ходовой части и электроники.</p></article>
+      <article><span class="feature-icon">⌕</span><h3>История автомобиля</h3><p>Проверка документов и данных об автомобиле.</p></article>
+      <article><span class="feature-icon">↗</span><h3>Тест-драйв</h3><p>Возможность познакомиться с машиной до выбора.</p></article>
+      <article><span class="feature-icon">◎</span><h3>Подбор модели</h3><p>Подскажем, какой Opel подойдёт под ваши задачи.</p></article>
+      <article><span class="feature-icon">⚙</span><h3>Технический осмотр</h3><p>Расскажем о состоянии и особенностях обслуживания.</p></article>
+      <article><span class="feature-icon">▤</span><h3>Прозрачные условия</h3><p>Данные по комплектации и состоянию в карточке автомобиля.</p></article>
+      <article><span class="feature-icon">◇</span><h3>Trade-in</h3><p>Возможность оценить текущий автомобиль.</p></article>
+      <article><span class="feature-icon">☏</span><h3>Поддержка</h3><p>Ответим на вопросы о выборе и записи на осмотр.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section section-gray" id="catalog">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow dark"><span class="yellow-line"></span> Каталог Opel</div><h2>Найди свой Opel.</h2></div><p>Легковые автомобили и кроссоверы поколения 2010-х.</p></div>
+    <div class="filters" role="group" aria-label="Тип кузова">
+      <button class="filter active" data-filter="all" aria-pressed="true">Все автомобили</button><button class="filter" data-filter="hatch" aria-pressed="false">Хэтчбеки</button><button class="filter" data-filter="sedan" aria-pressed="false">Седаны</button><button class="filter" data-filter="suv" aria-pressed="false">Кроссоверы</button>
+    </div>
+    <div class="car-grid" id="car-grid">
+      <article class="car-card" data-type="hatch" id="astra"><div class="car-photo"><img src="assets/images/astra.jpg" alt="Красный Opel Astra J, пятидверный хэтчбек" loading="lazy"><span class="photo-badge">Главная модель</span></div><div class="car-info"><div class="car-meta">2012 • Хэтчбек</div><h3>Opel Astra J <span>1.4 Turbo</span></h3><p>Бензин · 5 дверей · Передний привод</p><div class="car-bottom"><strong>ASTRA J</strong><button class="link-button" data-contact data-model="Opel Astra J 1.4 Turbo">Осмотреть ↗</button></div></div></article>
+      <article class="car-card" data-type="sedan"><div class="car-photo"><img src="assets/images/insignia.jpg" alt="Серебристый Opel Insignia A" loading="lazy"></div><div class="car-info"><div class="car-meta">2013 • Седан</div><h3>Opel Insignia A</h3><p>Комфорт · Просторный салон</p><div class="car-bottom"><strong>INSIGNIA</strong><button class="link-button" data-contact data-model="Opel Insignia A">Осмотреть ↗</button></div></div></article>
+      <article class="car-card" data-type="suv"><div class="car-photo"><img src="assets/images/mokka.jpg" alt="Синий Opel Mokka A" loading="lazy"></div><div class="car-info"><div class="car-meta">2013 • Кроссовер</div><h3>Opel Mokka A</h3><p>Компактный SUV · Высокая посадка</p><div class="car-bottom"><strong>MOKKA</strong><button class="link-button" data-contact data-model="Opel Mokka A">Осмотреть ↗</button></div></div></article>
+      <article class="car-card" data-type="hatch"><div class="car-photo"><img src="assets/images/corsa.jpg" alt="Белый Opel Corsa D" loading="lazy"></div><div class="car-info"><div class="car-meta">2012 • Хэтчбек</div><h3>Opel Corsa D</h3><p>Городской автомобиль · 5 дверей</p><div class="car-bottom"><strong>CORSA</strong><button class="link-button" data-contact data-model="Opel Corsa D">Осмотреть ↗</button></div></div></article>
+    </div>
+    <p class="note">Каталог демонстрационный. Наличие и цены не являются реальными предложениями.</p>
+  </div>
+</section>
+<section class="section service" id="service">
+  <div class="container">
+    <div class="section-heading"><div><div class="eyebrow"><span class="yellow-line"></span> Сервис</div><h2>Забота о вашем Opel.</h2></div><p>От первого знакомства до планового обслуживания.</p></div>
+    <div class="service-grid">
+      <article><span>01</span><h3>Подбор</h3><p>Сравним модели, кузова и комплектации, поможем определиться с выбором.</p></article>
+      <article><span>02</span><h3>Осмотр</h3><p>Оценим техническое состояние автомобиля и проверим документы.</p></article>
+      <article><span>03</span><h3>Обслуживание</h3><p>Плановое ТО, диагностика и подбор расходных материалов.</p></article>
+      <article><span>04</span><h3>Консультация</h3><p>Обсудим эксплуатацию автомобиля и его особенности.</p></article>
+    </div>
+    <button class="button" data-contact>Записаться на консультацию <span>↗</span></button>
+  </div>
+</section>
+<section class="section" id="about">
+  <div class="container about-grid">
+    <img class="about-image" src="assets/images/showroom.jpg" alt="Автосалон Opel со стоящим в зале автомобилем" loading="lazy">
+    <div class="about-copy"><div class="eyebrow dark"><span class="yellow-line"></span> О нас</div><h2>Opel — это<br>наша специализация.</h2><p>Opel Garage — концепция автосалона для ценителей моделей 2010-х годов. Astra J, Insignia A, Mokka и Corsa D — знакомые каждому любителю немецких автомобилей имена.</p><p>Мы объединяем всё необходимое для знакомства с автомобилем в одном месте: каталог, консультацию, осмотр и обслуживание.</p><a class="button button-black" href="#contacts">Наши контакты ↗</a></div>
+  </div>
+</section>
+<section class="section section-gray" id="reviews">
+  <div class="container review-layout"><div><div class="eyebrow dark"><span class="yellow-line"></span> Отзывы</div><h2>Что важно<br>покупателям?</h2><p>Демонстрационные примеры отзывов.</p></div>
+    <div class="review-card"><div class="quote-mark">“</div><div class="review-slider" aria-live="polite">
+      <article class="review"><p>«Хотел именно Astra J с турбомотором и пятью дверями. Удобно, что можно сравнить варианты и записаться на осмотр прямо на сайте.»</p><strong>Александр</strong><span>Пример отзыва · Astra J</span></article>
+      <article class="review" hidden><p>«Рассматривал Insignia и Mokka. Понравилось, что модели удобно разделены по типу кузова.»</p><strong>Дмитрий</strong><span>Пример отзыва · Insignia</span></article>
+      <article class="review" hidden><p>«Для города нужен компактный автомобиль. Corsa сразу привлекла внимание, а записаться на консультацию было просто.»</p><strong>Мария</strong><span>Пример отзыва · Corsa</span></article>
+    </div><div class="slider-controls"><span id="review-counter">01 / 03</span><div><button id="review-prev" aria-label="Предыдущий отзыв">←</button><button id="review-next" aria-label="Следующий отзыв">→</button></div></div></div>
+  </div>
+</section>
+<section class="models-strip" aria-label="Модельный ряд"><div class="container"><span>ASTRA</span><span>INSIGNIA</span><span>MOKKA</span><span>CORSA</span><span>MERIVA</span><span>ZAFIRA</span></div></section>
+<section class="section" id="faq"><div class="container faq-layout"><div><div class="eyebrow dark"><span class="yellow-line"></span> FAQ</div><h2>Частые<br>вопросы.</h2></div><div class="faq-list">
+  <details open><summary>Как записаться на осмотр автомобиля?</summary><p>Выберите нужную модель в каталоге и нажмите «Осмотреть» или воспользуйтесь формой ниже.</p></details>
+  <details><summary>Можно ли выбрать Astra J 1.4 Turbo?</summary><p>Да, пятидверный хэтчбек Astra J 1.4 Turbo — главная модель демонстрационного каталога.</p></details>
+  <details><summary>Можно ли сравнить разные типы кузова?</summary><p>Используйте фильтры каталога: хэтчбеки, седаны и кроссоверы.</p></details>
+  <details><summary>Можно ли приехать на тест-драйв?</summary><p>Оставьте запрос через форму. В учебной версии он сохраняется только на вашем устройстве.</p></details>
+  <details><summary>Это реальный автосалон?</summary><p>Нет, Opel Garage — самостоятельный учебный проект. Изображения и каталог предназначены для демонстрации интерфейса.</p></details>
+</div></div></section>
+<section class="section contact" id="contacts">
+  <div class="container contact-grid"><div><div class="eyebrow"><span class="yellow-line"></span> Обратная связь</div><h2>Ваш Opel<br>ждёт вас.</h2><p>Оставьте заявку на осмотр или задайте вопрос о нужной модели.</p><div class="contact-label"><strong>OPEL GARAGE</strong><span>Учебный автосалон · демонстрационный режим</span></div></div>
+    <form class="contact-form" id="contact-form">
+      <label>Имя<input name="name" autocomplete="given-name" placeholder="Например, Алексей" required maxlength="80" aria-describedby="main-name-error"><span class="field-error" id="main-name-error" aria-live="polite"></span></label>
+      <label>Номер телефона<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" placeholder="Например, 79991234567" required maxlength="20" aria-describedby="main-phone-error"><span class="field-error" id="main-phone-error" aria-live="polite"></span></label>
+      <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="example@mail.com" required aria-describedby="main-email-error"><span class="field-error" id="main-email-error" aria-live="polite"></span></label>
+      <label>Автомобиль<select name="model" required aria-describedby="main-model-error"><option value="">Выберите модель</option><option>Opel Astra J 1.4 Turbo</option><option>Opel Insignia A</option><option>Opel Mokka A</option><option>Opel Corsa D</option><option>Другая модель Opel</option></select><span class="field-error" id="main-model-error" aria-live="polite"></span></label>
+      <label>Сообщение<textarea name="message" rows="3" placeholder="Ваш вопрос" maxlength="500"></textarea></label>
+      <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="main-consent-error"><span>Согласен на сохранение демонстрационной заявки в этом браузере.</span></label><span class="field-error" id="main-consent-error" aria-live="polite"></span></div>
+      <button class="button" type="submit">Отправить заявку <span>↗</span></button><div class="form-status" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+</main>
+<footer><div class="container footer"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↯</span><span>OPEL<span class="brand-accent">GARAGE</span></span></a><span>Учебный проект. Не официальный сайт Opel.</span><a href="#top">Наверх ↑</a></div></footer>
+<dialog id="contact-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-body"><button class="close-dialog" aria-label="Закрыть окно">×</button><div class="eyebrow dark"><span class="yellow-line"></span> Обратная связь</div><h2 id="dialog-title">Запись на осмотр</h2><p>Заполните демонстрационную заявку.</p>
+  <form class="contact-form modal-form">
+    <label>Имя<input name="name" autocomplete="given-name" placeholder="Ваше имя" required maxlength="80" aria-describedby="modal-name-error"><span class="field-error" id="modal-name-error" aria-live="polite"></span></label>
+    <label>Номер телефона<input type="tel" name="phone" autocomplete="tel" inputmode="numeric" pattern="[0-9]+" placeholder="Например, 79991234567" required maxlength="20" aria-describedby="modal-phone-error"><span class="field-error" id="modal-phone-error" aria-live="polite"></span></label>
+      <label>Электронная почта<input type="email" name="email" autocomplete="email" placeholder="example@mail.com" required aria-describedby="modal-email-error"><span class="field-error" id="modal-email-error" aria-live="polite"></span></label>
+    <label>Автомобиль<select name="model" required aria-describedby="modal-model-error"><option value="">Выберите модель</option><option>Opel Astra J 1.4 Turbo</option><option>Opel Insignia A</option><option>Opel Mokka A</option><option>Opel Corsa D</option><option>Другая модель Opel</option></select><span class="field-error" id="modal-model-error" aria-live="polite"></span></label>
+    <label>Сообщение<textarea name="message" rows="3" placeholder="Ваш вопрос" maxlength="500"></textarea></label>
+    <div class="consent-field"><label class="checkbox"><input type="checkbox" name="consent" required aria-describedby="modal-consent-error"><span>Согласен на сохранение демонстрационной заявки в этом браузере.</span></label><span class="field-error" id="modal-consent-error" aria-live="polite"></span></div>
+    <button class="button" type="submit">Отправить заявку ↗</button><div class="form-status" role="status" aria-live="polite"></div>
+  </form></div>
+</dialog>
+</body>
+</html>
