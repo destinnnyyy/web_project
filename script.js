@@ -124,7 +124,7 @@ if (location.hash === "#application") openDialog("", false);
 
 // Empty by default: a self-contained offline demonstration. For a real endpoint,
 // supply the URL of a form service you own and change the consent wording.
-const ENDPOINT = "https://formcarry.com/s/EAIyrmhZri2";
+const FORM_ENDPOINT = "https://formcarry.com/s/EAIyrmhZri2";
 const STORAGE_KEY = "opel-garage-demo-applications";
 // Inline validation: every required field is checked, including the model.
 function getFieldError(field) {
